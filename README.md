@@ -42,7 +42,7 @@ esp32pager/
 │   └── pcb-gerber.zip           PCB Gerber（可直接打样）
 ├── tools/                       配套工具（macOS）
 │   ├── README.md                工具总览
-│   ├── thunder2000-mac/         雷霆2000 Mac 便携版（启动器 + 配置 + 说明）
+│   ├── thunder2000-mac/         雷霆2000 Mac 便携版（C/、D/、DOSBox-X/ 完整 + 启动器/配置/说明，Git LFS）
 │   └── boot-prompt-converter/  摩托罗拉 BB 机开机提示语转换（app + 说明）
 └── docs/
     └── POCSAG-notes.md          POCSAG 协议 + Motorola advisor 传呼机固件逆向笔记
@@ -209,6 +209,10 @@ Motorola advisor 中文机收到 7 位字符后有一个「状态字节」：
 > 本仓库收录仅供**个人学习 / 研究 / 自用**，**请勿商用或再分发**；商用需自行向版权方获得授权。
 > 详见该目录 [README](tools/thunder2000-mac/README.md)。
 
+> 📦 **大文件走 Git LFS**：`tools/thunder2000-mac/C/`（88 MB 原 DOS 软件）与 `DOSBox-X/`（248 MB 双架构）
+> 约 336 MB 用 Git LFS 管理。本地克隆前请 `brew install git-lfs && git lfs install`，否则这两处只会
+> checkout 出指针文件；GitHub 网页浏览 / 直接下载不受影响。
+
 ---
 
 ## 来源与许可
@@ -217,5 +221,4 @@ Motorola advisor 中文机收到 7 位字符后有一个「状态字节」：
 - POCSAG 编码参考 rpitx（F5OEO）与 hadaclio「motolora-advisor」的 advisorradio.ino（见 3RD_PARTY_LICENSE/）
 - 中文编码参考 YD/T 1053‑2000《信息寻呼网络数据传输协议（POCSAG 部分）》
 - 许可证：见 `LICENSE`（GPL）与 `3RD_PARTY_LICENSE/`
-
 
