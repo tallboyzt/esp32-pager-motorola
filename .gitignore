@@ -1,0 +1,22 @@
+# macOS 系统垃圾
+.DS_Store
+.DS_Store?
+._*
+
+# Arduino / arduino-cli 构建缓存（本地编译产生，不要提交）
+build/
+*.build_cache
+
+# 临时文件 / 编辑器
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+# 本机调试脚本产物
+*.log
+*.o
+*.elf
+*.map
+*.lss
