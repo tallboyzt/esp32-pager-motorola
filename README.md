@@ -141,6 +141,7 @@ esptool --port /dev/cu.usbmodem2101 write_flash 0x0 esp32pager.ino.merged.bin
 第一次用（没存过 WiFi）会开热点 **`ESP32pager` / 密码 `12345678`**，浏览器打开 `http://192.168.4.1/` 配网。
 连不上网络会**自动回热点配网**：开机时试 10 秒失败即开热点；**运行中断网 2 分钟**仍连不上也自动切热点
 （`WIFI_AP_FALLBACK_MS`，`settings.h`，默认 `120000` ms；设 `0` 则关闭、只无限重连）。
+热点模式下**每 10 秒重试一次已保存的 WiFi**，连上就自动关掉热点、切回正常联网；没连上继续保留热点配网。
 最多存 5 个 WiFi（NVS `wifimem`，index0 最新、优先尝试）。
 
 ### 主页字段

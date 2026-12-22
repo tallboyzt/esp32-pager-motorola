@@ -766,23 +766,43 @@ void loop() {
   static unsigned long lastReconnect = 0;
   static unsigned long wifiLostStart = 0;
   static bool apFallbackActive = false;
-  if (WiFi.status() != WL_CONNECTED && hasSavedWiFi && !apFallbackActive) {
-    if (lastReconnect == 0) {
-      lastReconnect = now;  // start the 5s countdown on the disconnect
-    } else if (now - lastReconnect >= 5000) {
-      lastReconnect = now;
-      Serial.println("WiFi down, reconnecting...");
-      bool ok = wifiMemoryConnect();
-      Serial.println(ok ? "WiFi reconnected." : "WiFi reconnect failed, will retry.");
-    }
-    // WiFi 断网太久仍连不上 → 自动切到 AP 配网（WIFI_AP_FALLBACK_MS，0=关闭）
-    if (WIFI_AP_FALLBACK_MS > 0) {
-      if (wifiLostStart == 0) {
-        wifiLostStart = now;  // remember when the outage started
-      } else if (now - wifiLostStart >= WIFI_AP_FALLBACK_MS) {
-        apFallbackActive = true;
-        Serial.println("WiFi down too long, switching to AP provisioning...");
-        setWiFiAPmode();
+  if (WiFi.status() != WL_CONNECTED && hasSavedWiFi) {
+    if (apFallbackActive) {
+      // 已在 AP 配网模式：每 10 秒尝试连回已保存的 WiFi；连上则关 AP 回 STA
+      if (lastReconnect == 0) {
+        lastReconnect = now;
+      } else if (now - lastReconnect >= 10000) {
+        lastReconnect = now;
+        Serial.println("AP mode: retrying saved WiFi...");
+        if (wifiMemoryConnect()) {
+          apFallbackActive = false;
+          wifiLostStart = 0;
+          WiFi.softAPdisconnect(true);
+          WiFi.mode(WIFI_STA);
+          Serial.println("WiFi reconnected, AP provisioning closed.");
+        } else {
+          setWiFiAPmode();  // 未连上：保持 AP 配网可用
+        }
+      }
+    } else {
+      // 断网初期：每 5 秒重连；超时自动进 AP（原有行为）
+      if (lastReconnect == 0) {
+        lastReconnect = now;  // start the 5s countdown on the disconnect
+      } else if (now - lastReconnect >= 5000) {
+        lastReconnect = now;
+        Serial.println("WiFi down, reconnecting...");
+        bool ok = wifiMemoryConnect();
+        Serial.println(ok ? "WiFi reconnected." : "WiFi reconnect failed, will retry.");
+      }
+      // WiFi 断网太久仍连不上 → 自动切到 AP 配网（WIFI_AP_FALLBACK_MS，0=关闭）
+      if (WIFI_AP_FALLBACK_MS > 0) {
+        if (wifiLostStart == 0) {
+          wifiLostStart = now;  // remember when the outage started
+        } else if (now - wifiLostStart >= WIFI_AP_FALLBACK_MS) {
+          apFallbackActive = true;
+          Serial.println("WiFi down too long, switching to AP provisioning...");
+          setWiFiAPmode();
+        }
       }
     }
   } else {
