@@ -25,8 +25,8 @@ const char* hostname = "esp32pager";
 
 //AP MODE // Access esp32pager at http://192.168.4.1 when in AP Mode
 //First boot (no saved WiFi) starts AP mode with this SSID/password
-const char* APssid     = "ESP32 PAGER";
-const char* APpassword = "1234567"; // Minimum 8 characters
+const char* APssid     = "ESP32pager";
+const char* APpassword = "12345678"; // Minimum 8 characters
 const char* APhostname = "esp32pager";
 
 //WiFi memory (Preferences/NVS)

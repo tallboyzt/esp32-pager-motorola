@@ -4,7 +4,7 @@
    硬件: ESP32-C3 SuperMini (4MB flash)
          TX_PIN=GPIO20 → 传给传呼机的数据输入
          SLEEP_PIN=GPIO3 → 心搏检测 (ENABLE_SLEEP=false 时不用)
-   联网: 首次启动/AP 模式: 热点 "ESP32 PAGER" / 密码 1234567,
+   联网: 首次启动/AP 模式: 热点 "ESP32pager" / 密码 12345678,
          http://192.168.4.1/ 配 WiFi (最多存 5 个, NVS "wifimem", index0 最新)
          STA 模式: http://esp32pager.local/ (mDNS) 或 IP
    
@@ -156,7 +156,7 @@ static void loadPocsagSettings() {
   WiFi mode helpers
 --------------------------------------------------------------------*/
 
-// Access Point mode ("ESP32 PAGER"/1234567), used for provisioning
+// Access Point mode ("ESP32pager"/12345678), used for provisioning
 static void setWiFiAPmode() {
   WiFi.disconnect(true);
   delay(500);
@@ -277,7 +277,7 @@ static String wifiConfigPage() {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ESP32 PAGER 配网</title>
+<title>ESP32pager 配网</title>
 <style>
 :root{
   --font-size-title:28px;
@@ -323,7 +323,7 @@ select#netlist{min-height:120px;}
 </head>
 <body>
 <div class="container">
-  <header>ESP32 PAGER 配网</header>
+  <header>ESP32pager 配网</header>
 
   <div class="card">
     <p>配置并连接成功后，请用浏览器访问 <b>http://esp32pager.local/</b> 发送寻呼消息。</p>
