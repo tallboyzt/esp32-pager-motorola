@@ -12,6 +12,7 @@
 3.电源采用3.7v电源
 ![Image text](https://github.com/tallboyzt/esp32-pager-motorola/blob/main/hardware/%E4%B8%BB%E6%9D%BF%E6%AD%A3%E9%9D%A2.png?raw=true)
 
+![Image text](https://github.com/tallboyzt/esp32-pager-motorola/blob/main/hardware/%E4%B8%BB%E6%9D%BF%E5%8F%8D%E9%9D%A2.png?raw=true)
 
 
 
