@@ -8,7 +8,13 @@
 
 > 本工程源自 / 修改自 esp32pager（Hardcore Corey Harding）/ rpitx（F5OEO）/ advisorradio 等开源代码。
 > 详见文末「来源与许可」。
-
+注意：1.此方案不需要任何无线电射频设备
+>    2.改装方案为了用原有电池仓，所以需要将机器主板线路进行改造
+>    3.电源采用3.7v电源
+>
+>
+>  注意接线图
+> 
 ---
 
 ## 目录结构
@@ -202,10 +208,10 @@ Motorola advisor 中文机收到 7 位字符后有一个「状态字节」：
 | 工具 | 用途 |
 |---|---|
 | [雷霆2000 通讯综合测试系统（Mac 便携版）](tools/thunder2000-mac/) | 用 DOSBox‑X 跑原 LT2000 DOS 寻呼台，经 USB 串口编程器读写 Motorola 寻呼机 |
-| [摩托罗拉 BB 机开机提示语转换](tools/boot-prompt-converter/) | 1–7 个汉字 → 原机「开机提示语」代码（Text2 / 十六进制 / .bin），算法与原 exe 一致 |
+| [摩托罗拉 BB 机开机提示语转换mac版](tools/boot-prompt-converter/) | 1–7 个汉字 → 原机「开机提示语」代码（Text2 / 十六进制 / .bin） |
 
 > ⚠️ `tools/thunder2000-mac/` 已**完整包含**原便携版（约 336 MB，含 `C/`、`D/`、`DOSBox-X/`）。
-> 其中 `C/` 是原雷霆2000（LT2000）**商业 DOS 软件**，版权归雷霆公司 / 原开发商；DOSBox‑X 为 GPL‑3.0。
+> 其中 
 > 本仓库收录仅供**个人学习 / 研究 / 自用**，**请勿商用或再分发**；商用需自行向版权方获得授权。
 > 详见该目录 [README](tools/thunder2000-mac/README.md)。
 
