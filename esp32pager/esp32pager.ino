@@ -175,11 +175,16 @@ static void setWiFiAPmode() {
 }
 
 // Station mode: try each saved network (newest first) within a time budget
-static bool wifiMemoryConnect() {
+// keepAP=true: AP+STA 并存，重试时保留配网热点（AP 模式回退后的自动重连用）
+static bool wifiMemoryConnect(bool keepAP = false) {
   int count = wifiMemoryCount();
   if (count <= 0) return false;
 
-  WiFi.mode(WIFI_STA);
+  if (keepAP) {
+    WiFi.mode(WIFI_AP_STA);   // 热点保持在线，同时尝试连 STA
+  } else {
+    WiFi.mode(WIFI_STA);
+  }
   WiFi.setHostname(hostname);
 
   unsigned long start = millis();
@@ -774,15 +779,14 @@ void loop() {
       } else if (now - lastReconnect >= 10000) {
         lastReconnect = now;
         Serial.println("AP mode: retrying saved WiFi...");
-        if (wifiMemoryConnect()) {
+        if (wifiMemoryConnect(true)) {
           apFallbackActive = false;
           wifiLostStart = 0;
           WiFi.softAPdisconnect(true);
           WiFi.mode(WIFI_STA);
           Serial.println("WiFi reconnected, AP provisioning closed.");
-        } else {
-          setWiFiAPmode();  // 未连上：保持 AP 配网可用
         }
+        // 失败：AP 保持开启（AP+STA），留待下一次重试；配网页照常可用
       }
     } else {
       // 断网初期：每 5 秒重连；超时自动进 AP（原有行为）
