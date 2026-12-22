@@ -1,0 +1,2 @@
+tools/thunder2000-mac/C/** filter=lfs diff=lfs merge=lfs -text
+tools/thunder2000-mac/DOSBox-X/** filter=lfs diff=lfs merge=lfs -text
