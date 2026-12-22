@@ -10,6 +10,8 @@
 注意：1.此方案不需要任何无线电射频设备
 2.改装方案为了用原有电池仓，所以需要将机器主板线路进行改造
 3.电源采用3.7v电源
+![Image text](https://github.com/tallboyzt/esp32-pager-motorola/blob/main/hardware/%E4%B8%BB%E6%9D%BF%E6%AD%A3%E9%9D%A2.png）
+
 
 
 
