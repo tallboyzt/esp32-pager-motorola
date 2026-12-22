@@ -5,12 +5,13 @@
 
 实测目标：**Motorola advisor 中文 BP 机**（1200 bps，capcode 576270，function_code=3），
 也保留了给 **Motorola Bravo Plus 等数字机**（512 bps）的 4 位数字编码。
-
-> 本工程源自 / 修改自 esp32pager（Hardcore Corey Harding）/ rpitx（F5OEO）/ advisorradio 等开源代码。
-> 详见文末「来源与许可」。
 注意：1.此方案不需要任何无线电射频设备
 >    2.改装方案为了用原有电池仓，所以需要将机器主板线路进行改造
 >    3.电源采用3.7v电源
+
+> 本工程源自 / 修改自 esp32pager（Hardcore Corey Harding）/ rpitx（F5OEO）/ advisorradio 等开源代码。
+> 详见文末「来源与许可」。
+
 >
 >
 >  注意接线图
